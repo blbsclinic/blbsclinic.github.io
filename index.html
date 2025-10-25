@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>门诊看诊统计系统</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>🏥 门诊看诊统计系统</h1>
+
+  <form id="visit-form">
+    <label>病人编号：</label>
+    <input type="text" id="patient-id" required>
+
+    <label>医师：</label>
+    <select id="doctor">
+      <option value="张医师">张医师</option>
+      <option value="梁医师">梁医师</option>
+    </select>
+
+    <label>诊别：</label>
+    <select id="visit-type">
+      <option value="初诊">初诊</option>
+      <option value="复诊">复诊</option>
+    </select>
+
+    <label>类别：</label>
+    <select id="service-type">
+      <option value="看病">看病</option>
+      <option value="拿药">拿药</option>
+    </select>
+
+    <label>日期：</label>
+    <input type="date" id="visit-date" required>
+
+    <button type="submit">💾 新增纪录</button>
+  </form>
+
+  <hr>
+
+  <h2>📋 看诊纪录</h2>
+  <table id="records-table">
+    <thead>
+      <tr>
+        <th>病人编号</th>
+        <th>医师</th>
+        <th>初/复诊</th>
+        <th>类别</th>
+        <th>日期</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <hr>
+
+  <h2>📈 统计结果</h2>
+  <button id="generate-report">生成月统计</button>
+  <div id="report"></div>
+
+  <canvas id="chart" width="400" height="200"></canvas>
+
+  <hr>
+  <button id="export-csv">导出 CSV</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
